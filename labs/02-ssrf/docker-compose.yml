@@ -1,0 +1,61 @@
+# AWPL Lab 02 — SSRF
+#
+# Topology (a mock cloud VPC):
+#   web            -> the only service published to you (127.0.0.1:8080)
+#   internal-admin -> internal ops backend        (10.31.0.10, NOT published)
+#   metadata       -> fake cloud IMDS             (10.31.0.20, alias metadata.internal, NOT published)
+#   collaborator   -> out-of-band listener        (NOT published)
+#
+# You can only reach the internal services by making `web` request them for you.
+# That is the whole lab. Everything is bound to localhost and disposable.
+#
+# Start:  docker compose up --build
+# Stop:   docker compose down
+# Logs (for the OOB mission): docker compose logs collaborator
+
+name: awpl-lab02
+
+services:
+  web:
+    build: { context: ., dockerfile: web.Dockerfile }
+    container_name: awpl02-web
+    ports:
+      - "127.0.0.1:8080:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      vaultnet:
+        aliases: [cdn.vaultline.local]
+    restart: unless-stopped
+
+  internal-admin:
+    build: { context: ., dockerfile: internal-admin.Dockerfile }
+    container_name: awpl02-internal-admin
+    networks:
+      vaultnet:
+        ipv4_address: 10.31.0.10
+    restart: unless-stopped
+
+  metadata:
+    build: { context: ., dockerfile: metadata.Dockerfile }
+    container_name: awpl02-metadata
+    networks:
+      vaultnet:
+        aliases: [metadata.internal]
+        ipv4_address: 10.31.0.20
+    restart: unless-stopped
+
+  collaborator:
+    build: { context: ., dockerfile: collaborator.Dockerfile }
+    container_name: awpl02-collaborator
+    networks:
+      vaultnet:
+        ipv4_address: 10.31.0.30
+    restart: unless-stopped
+
+networks:
+  vaultnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.31.0.0/24

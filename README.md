@@ -19,6 +19,7 @@ Built and maintained by **[@mizazhaider-ceh](https://github.com/mizazhaider-ceh)
 | # | Lab | Topic | Based on | Status |
 |---|-----|-------|----------|--------|
 | 01 | [RCE / Command Injection](labs/01-rce-command-injection/) | OS command injection → GET/POST RCE, reverse shell, blind/OOB exfil, detection, remediation | *Shells / Exploiting RCE* | ✅ Ready |
+| 02 | [SSRF](labs/02-ssrf/) | Server-Side Request Forgery → local & back-end SSRF, blacklist & open-redirect filter bypass, cloud metadata (IMDS), `file://`, blind/OOB | *Fundamentals: SSRF* | ✅ Ready |
 
 *(More labs land here as the course continues — one folder per lecture.)*
 
