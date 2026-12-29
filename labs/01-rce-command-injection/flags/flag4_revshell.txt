@@ -1,0 +1,4 @@
+AWPL{www_d4t4_r3v3rs3_sh3ll_p0pp3d}
+# Flag 4 — you upgraded a one-shot command injection into an interactive reverse
+# shell running as the web service account (www-data). This is the "holy grail":
+# a real foothold on the box, not just blind single commands.

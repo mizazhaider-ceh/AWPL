@@ -1,0 +1,13 @@
+# Local lab state (no-Docker mode plants flags here)
+**/.lab-data/
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs / scratch
+*.log
+scratch/

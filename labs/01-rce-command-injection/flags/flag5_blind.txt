@@ -1,0 +1,4 @@
+AWPL{bl1nd_rc3_0ut_0f_b4nd_3xf1l}
+# Flag 5 — the Service Monitor never showed output, yet you still proved execution
+# and exfiltrated this value out-of-band to a server you controlled. Same idea the
+# lecture shows with interactsh / oast.fun + CyberChef base64 decoding.

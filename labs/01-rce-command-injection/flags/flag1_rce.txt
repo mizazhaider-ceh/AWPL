@@ -1,0 +1,4 @@
+AWPL{g3t_b4s3d_rc3_v1a_p1ng_t00l}
+# Flag 1 — you proved OS command injection on the GET diagnostics tool and read
+# a file outside the web root. In a real engagement this is "arbitrary file read
+# as the web service account". Next: read the app's own source (config.php).

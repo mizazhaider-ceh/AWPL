@@ -1,0 +1,41 @@
+# AWPL Lab 01 — RCE / Command Injection
+#
+# Safety model:
+#   * Every port is published ONLY on 127.0.0.1 — nothing is exposed to your LAN.
+#   * The vulnerable code runs inside a throwaway container, not on your host.
+#   * `extra_hosts` lets the victim container reach YOUR machine as
+#     `host.docker.internal` on Linux/macOS/Windows, so the reverse-shell lab
+#     works the same everywhere.
+#
+# Start:   docker compose up --build
+# Stop:    docker compose down
+# Reset:   docker compose down && docker compose up --build --force-recreate
+
+name: awpl-lab01
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: web.Dockerfile
+    container_name: awpl01-web
+    ports:
+      - "127.0.0.1:8080:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks: [labnet]
+    restart: unless-stopped
+
+  collaborator:
+    build:
+      context: .
+      dockerfile: collaborator.Dockerfile
+    container_name: awpl01-collaborator
+    ports:
+      - "127.0.0.1:9001:9001"
+    networks: [labnet]
+    restart: unless-stopped
+
+networks:
+  labnet:
+    driver: bridge
