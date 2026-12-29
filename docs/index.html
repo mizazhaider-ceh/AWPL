@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWPL — Advanced Web Pentesting Labs</title>
+<meta name="description" content="Hands-on, self-contained, intentionally-vulnerable web pentesting labs. Attack a realistic target locally, capture the flags, then read the fix.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1220'/%3E%3Cpath d='M8 11l5 5-5 5' fill='none' stroke='%23F2B705' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='16' y1='22' x2='24' y2='22' stroke='%2336C5F0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#labs">Skip to the labs</a>
+
+<header class="topbar">
+  <a class="wordmark" href="#top" aria-label="AWPL home">
+    <span class="glyph" aria-hidden="true">&gt;_</span>
+    <span>AWPL</span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="#labs">Labs</a>
+    <a href="#start">Quick start</a>
+    <a href="#safety">Safety</a>
+    <a class="ghost" href="https://github.com/mizazhaider-ceh/AWPL">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Advanced Web Pentesting Labs</p>
+      <h1>Break the box.<br>Then close the door.</h1>
+      <p class="lede">
+        Every lecture of <em>Web Pentesting Advanced</em> becomes a lab: a believable
+        target you attack on your own machine, flags to capture, a full walkthrough,
+        and the patched source — so you learn the defense in the same sitting.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="#start">Clone &amp; run</a>
+        <a class="btn" href="#labs">Browse the labs</a>
+      </div>
+      <p class="assurance">Localhost-only · containerised · disposable · fully offline</p>
+    </div>
+
+    <figure class="term" aria-label="Example: exploiting Lab 01 to read a flag">
+      <div class="term-bar">
+        <span class="led red"></span><span class="led amber"></span><span class="led green"></span>
+        <span class="term-title">attacker@kali — Lab 01</span>
+      </div>
+      <pre class="term-body" id="term"><code><span class="l"><span class="p">$</span> docker compose up -d --build        <span class="c"># target on :8088</span></span>
+<span class="l"><span class="p">$</span> curl -sG http://127.0.0.1:8088/diagnostics.php \</span>
+<span class="l">    --data-urlencode <span class="s">'host=8.8.8.8; id'</span></span>
+<span class="l o">uid=33(www-data) gid=33(www-data) groups=33(www-data)</span>
+<span class="l"><span class="p">$</span> <span class="c"># one injected ';' and the NOC console is yours</span></span>
+<span class="l"><span class="p">$</span> curl ... <span class="s">'host=8.8.8.8; cat /var/www/flags/flag1_rce.txt'</span></span>
+<span class="l flag">AWPL{g3t_b4s3d_rc3_v1a_p1ng_t00l}</span></code></pre>
+    </figure>
+  </section>
+
+  <!-- WHAT -->
+  <section class="rail" aria-label="What these labs are">
+    <div class="rail-item">
+      <h3>Realistic, not a checklist</h3>
+      <p>The bug lives inside a believable product — a NOC console, a payments integrations panel — the way it does in a real engagement.</p>
+    </div>
+    <div class="rail-item">
+      <h3>Attack and defend</h3>
+      <p>Each lab ships the hardened version beside the vulnerable one. You exploit it, then read exactly what makes the fix hold.</p>
+    </div>
+    <div class="rail-item">
+      <h3>Safe by construction</h3>
+      <p>Bound to <code>127.0.0.1</code>, run in throwaway containers, no host mounts. Reset or delete a lab without touching the rest.</p>
+    </div>
+  </section>
+
+  <!-- LAB CATALOG -->
+  <section id="labs" class="labs">
+    <div class="section-head">
+      <h2>The lab inventory</h2>
+      <p>One folder per lecture. <span class="legend"><span class="dot ok"></span>ready</span> <span class="legend"><span class="dot soon"></span>in progress</span></p>
+    </div>
+
+    <ol class="inventory">
+      <li class="lab ready">
+        <div class="lab-id">01</div>
+        <div class="lab-main">
+          <div class="lab-top">
+            <h3>NimbusNet NOC Console</h3>
+            <span class="status ok">ready</span>
+          </div>
+          <p class="lab-class">RCE / OS Command Injection</p>
+          <p class="lab-desc">A network-ops ping tool that glues your input straight onto a shell command. Walk it from GET injection to POST, to an interactive reverse shell, to a socket shell with no <code>nc -e</code>, to blind out-of-band exfiltration — then detect and patch it.</p>
+          <p class="lab-tags"><span>GET/POST RCE</span><span>reverse shell</span><span>socket shell</span><span>blind OOB</span><span>blue-team</span></p>
+          <p class="lab-links">
+            <a href="https://github.com/mizazhaider-ceh/AWPL/tree/main/labs/01-rce-command-injection">Lab &amp; README</a>
+            <a href="https://github.com/mizazhaider-ceh/AWPL/blob/main/labs/01-rce-command-injection/solution/WALKTHROUGH.md">Walkthrough</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="lab ready">
+        <div class="lab-id">02</div>
+        <div class="lab-main">
+          <div class="lab-top">
+            <h3>Vaultline Integrations Console</h3>
+            <span class="status ok">ready</span>
+          </div>
+          <p class="lab-class">SSRF — Server-Side Request Forgery</p>
+          <p class="lab-desc">A payments SaaS whose webhook tester, link preview and logo import all fetch a URL you supply. Pivot through the server into loopback admin, a mock cloud metadata service, blacklisted hosts via open redirect, <code>file://</code>, and blind OOB.</p>
+          <p class="lab-tags"><span>loopback</span><span>cloud IMDS</span><span>filter bypass</span><span>open redirect</span><span>file://</span></p>
+          <p class="lab-links">
+            <a href="https://github.com/mizazhaider-ceh/AWPL/tree/main/labs/02-ssrf">Lab &amp; README</a>
+            <a href="https://github.com/mizazhaider-ceh/AWPL/blob/main/labs/02-ssrf/solution/WALKTHROUGH.md">Walkthrough</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="lab soon">
+        <div class="lab-id">03</div>
+        <div class="lab-main">
+          <div class="lab-top">
+            <h3>The Hacker's Toolkit</h3>
+            <span class="status soon">in progress</span>
+          </div>
+          <p class="lab-class">Burp Suite &amp; session-handling rules</p>
+          <p class="lab-desc">Driving a target with an intercepting proxy: match-and-replace, macros and session-handling rules that re-authenticate mid-attack.</p>
+          <p class="lab-tags"><span>Burp</span><span>macros</span><span>session rules</span></p>
+        </div>
+      </li>
+
+      <li class="lab soon">
+        <div class="lab-id">04</div>
+        <div class="lab-main">
+          <div class="lab-top">
+            <h3>Document Ingest</h3>
+            <span class="status soon">in progress</span>
+          </div>
+          <p class="lab-class">XXE — XML External Entities</p>
+          <p class="lab-desc">An XML parser that trusts external entities: local file read, SSRF via entities, and out-of-band DTD exfiltration.</p>
+          <p class="lab-tags"><span>file read</span><span>OOB DTD</span><span>billion laughs</span></p>
+        </div>
+      </li>
+
+      <li class="lab soon">
+        <div class="lab-id">05</div>
+        <div class="lab-main">
+          <div class="lab-top">
+            <h3>Bypassing Defenses</h3>
+            <span class="status soon">in progress</span>
+          </div>
+          <p class="lab-class">WAF &amp; filter evasion</p>
+          <p class="lab-desc">When a filter stands between you and the sink: encodings, case and whitespace tricks, and the logic gaps that defeat deny-lists.</p>
+          <p class="lab-tags"><span>encoding</span><span>deny-list gaps</span></p>
+        </div>
+      </li>
+
+      <li class="lab soon">
+        <div class="lab-id">06</div>
+        <div class="lab-main">
+          <div class="lab-top">
+            <h3>Token Forge</h3>
+            <span class="status soon">in progress</span>
+          </div>
+          <p class="lab-class">JWT — JSON Web Token attacks</p>
+          <p class="lab-desc"><code>alg:none</code>, weak HMAC secrets, key confusion and claim tampering against a token-authenticated API.</p>
+          <p class="lab-tags"><span>alg:none</span><span>weak secret</span><span>key confusion</span></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- QUICK START -->
+  <section id="start" class="start">
+    <div class="section-head">
+      <h2>Run a lab in two commands</h2>
+      <p>You need Docker + Compose, a terminal with <code>curl</code> and <code>nc</code>, and an intercepting proxy for the POST work.</p>
+    </div>
+    <pre class="block"><code><span class="c"># grab the repo</span>
+git clone https://github.com/mizazhaider-ceh/AWPL.git
+cd AWPL/labs/01-rce-command-injection
+
+<span class="c"># build &amp; start — the target comes up on http://127.0.0.1:8088</span>
+docker compose up --build
+
+<span class="c"># ...then follow that lab's README and capture the flags.</span>
+<span class="c"># stop when done:</span>
+docker compose down</code></pre>
+    <p class="fineprint">Port <strong>8088</strong> is the default so the lab starts even while Burp owns 8080. Change <code>WEB_PORT</code> in a lab's <code>.env</code> if you need another.</p>
+  </section>
+
+  <!-- SAFETY -->
+  <section id="safety" class="safety">
+    <div class="warn">
+      <h2>Every lab here is deliberately insecure</h2>
+      <p>
+        These targets run real OS commands, forge real server-side requests, and
+        hand out real shells — that is the point. Run them <strong>only</strong> on a
+        machine you own, bound to <code>localhost</code>, inside Docker or a disposable VM.
+        Never put a lab on a VPS, a shared box, or anything reachable from a network
+        you don't fully control.
+      </p>
+      <p class="legal">
+        For authorised, educational security testing on systems you own. Command
+        injection, reverse shells, SSRF and exfiltration against systems you lack
+        written permission to test are illegal. Keep it in the lab.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-main">
+    <span class="glyph" aria-hidden="true">&gt;_</span>
+    <div>
+      <p class="foot-title">AWPL — Advanced Web Pentesting Labs</p>
+      <p class="foot-by">Built &amp; maintained by <a href="https://github.com/mizazhaider-ceh">@mizazhaider-ceh</a> · PenTrix. Labs after the <em>Web Pentesting Advanced</em> course by Johan Caluwé (Howest).</p>
+    </div>
+  </div>
+  <a class="btn ghost" href="https://github.com/mizazhaider-ceh/AWPL">View the source</a>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

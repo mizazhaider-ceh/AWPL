@@ -17,7 +17,7 @@ cd "$(dirname "$0")"
 APP_DIR="$PWD/app"
 FLAG_DIR="$PWD/.lab-data/flags"
 OPT_DIR="$PWD/.lab-data/opt-noc"
-PORT="${PORT:-8080}"
+PORT="${PORT:-8088}"
 
 mkdir -p "$FLAG_DIR" "$OPT_DIR"
 cp -f flags/flag1_rce.txt   "$FLAG_DIR/flag1_rce.txt"

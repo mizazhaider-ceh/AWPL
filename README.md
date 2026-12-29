@@ -18,10 +18,15 @@ Built and maintained by **[@mizazhaider-ceh](https://github.com/mizazhaider-ceh)
 
 | # | Lab | Topic | Based on | Status |
 |---|-----|-------|----------|--------|
-| 01 | [RCE / Command Injection](labs/01-rce-command-injection/) | OS command injection → GET/POST RCE, reverse shell, blind/OOB exfil, detection, remediation | *Shells / Exploiting RCE* | ✅ Ready |
+| 01 | [RCE / Command Injection](labs/01-rce-command-injection/) | OS command injection → GET/POST RCE, reverse shell, socket shell (no `nc -e`), blind/OOB exfil, detection, remediation | *Shells / Exploiting RCE* | ✅ Ready |
 | 02 | [SSRF](labs/02-ssrf/) | Server-Side Request Forgery → local & back-end SSRF, blacklist & open-redirect filter bypass, cloud metadata (IMDS), `file://`, blind/OOB | *Fundamentals: SSRF* | ✅ Ready |
 
 *(More labs land here as the course continues — one folder per lecture.)*
+
+**🌐 Landing page:** a front-door website for the whole collection lives in
+[`docs/`](docs/). Publish it with **Settings → Pages → Deploy from branch →
+`main` / `/docs`**. Every lab's host port defaults to **8088** (not 8080), so the
+labs start even while Burp Suite is running — override `WEB_PORT` in a lab's `.env`.
 
 ---
 
@@ -39,7 +44,7 @@ Built and maintained by **[@mizazhaider-ceh](https://github.com/mizazhaider-ceh)
 git clone https://github.com/mizazhaider-ceh/AWPL.git
 cd AWPL/labs/01-rce-command-injection
 docker compose up --build
-# open http://127.0.0.1:8080  and follow that lab's README
+# open http://127.0.0.1:8088  and follow that lab's README
 ```
 
 Each lab's own `README.md` has the scenario, how to run it, and the missions.

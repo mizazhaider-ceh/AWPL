@@ -1,7 +1,7 @@
 # AWPL Lab 02 — SSRF
 #
 # Topology (a mock cloud VPC):
-#   web            -> the only service published to you (127.0.0.1:8080)
+#   web            -> the only service published to you (127.0.0.1:${WEB_PORT:-8088})
 #   internal-admin -> internal ops backend        (10.31.0.10, NOT published)
 #   metadata       -> fake cloud IMDS             (10.31.0.20, alias metadata.internal, NOT published)
 #   collaborator   -> out-of-band listener        (NOT published)
@@ -20,7 +20,7 @@ services:
     build: { context: ., dockerfile: web.Dockerfile }
     container_name: awpl02-web
     ports:
-      - "127.0.0.1:8080:80"
+      - "127.0.0.1:${WEB_PORT:-8088}:80"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:

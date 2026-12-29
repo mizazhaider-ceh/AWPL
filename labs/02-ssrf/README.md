@@ -27,7 +27,7 @@ is what you'll abuse.
 
 ```
         you ──HTTP──▶  web (Integrations Console)  ──┐  can reach, you can't:
-   127.0.0.1:8080                                    ├─▶ internal-admin   (10.31.0.10)
+   127.0.0.1:8088                                    ├─▶ internal-admin   (10.31.0.10)
                                                       ├─▶ metadata.internal (10.31.0.20, fake IMDS)
                                                       ├─▶ its own loopback  (127.0.0.1 admin/metrics)
                                                       └─▶ collaborator      (OOB listener)
@@ -44,7 +44,9 @@ making `web` request it for you** — that is the whole lab.
 cd labs/02-ssrf
 docker compose up --build
 ```
-Open <http://127.0.0.1:8080>. For the blind mission, watch callbacks with:
+Open <http://127.0.0.1:8088>. (Host port defaults to **8088** to dodge Burp's
+8080; change `WEB_PORT` in [`.env`](.env) if needed.) For the blind mission,
+watch callbacks with:
 ```bash
 docker compose logs -f collaborator
 ```

@@ -1,0 +1,6 @@
+AWPL{s0ck3t_sh3ll_1ns1d3_th3_php_w0rk3r}
+# Flag 6 — you planted a socket-based reverse shell (msfvenom php/reverse_php, or
+# the pure-PHP fsockopen equivalent) through the RCE and triggered it over HTTP.
+# Unlike `nc -e`, it needs no netcat on the target (real OpenBSD nc has no -e) and
+# runs from inside the web process. ps is unreliable here; the ESTABLISHED socket
+# (netstat -n | grep ESTABLISHED) is the artefact that gives it away.
