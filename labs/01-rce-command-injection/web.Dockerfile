@@ -22,6 +22,11 @@ RUN update-alternatives --set nc /bin/nc.traditional || true
 # Vulnerable application
 COPY app/ /var/www/html/
 
+# The web root is writable by the service account (as on many real apps that
+# keep caches/uploads there). This is what lets the socket-reverse-shell mission
+# drop a .php payload via RCE and trigger it over HTTP — the lecture's webshell.php.
+RUN chown -R www-data:www-data /var/www/html
+
 # Plant flags. flag1/3/5 live OUTSIDE the web root (reachable only via RCE,
 # never over HTTP); flag4 lives in /opt and is framed as the reverse-shell goal.
 RUN mkdir -p /var/www/flags /opt/noc
@@ -29,6 +34,7 @@ COPY flags/flag1_rce.txt     /var/www/flags/flag1_rce.txt
 COPY flags/flag3_post.txt    /var/www/flags/flag3_post.txt
 COPY flags/flag5_blind.txt   /var/www/flags/flag5_blind.txt
 COPY flags/flag4_revshell.txt /opt/noc/flag4_revshell.txt
+COPY flags/flag6_socket.txt   /opt/noc/flag6_socket.txt
 RUN chown -R www-data:www-data /var/www/flags /opt/noc \
     && chmod 640 /var/www/flags/*.txt /opt/noc/*.txt
 

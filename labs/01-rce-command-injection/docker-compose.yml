@@ -7,6 +7,9 @@
 #     `host.docker.internal` on Linux/macOS/Windows, so the reverse-shell lab
 #     works the same everywhere.
 #
+# Ports are configurable via .env (WEB_PORT / COLLAB_PORT) so the lab still
+# starts when Burp or another tool already owns 8080. Default is 8088.
+#
 # Start:   docker compose up --build
 # Stop:    docker compose down
 # Reset:   docker compose down && docker compose up --build --force-recreate
@@ -20,7 +23,7 @@ services:
       dockerfile: web.Dockerfile
     container_name: awpl01-web
     ports:
-      - "127.0.0.1:8080:80"
+      - "127.0.0.1:${WEB_PORT:-8088}:80"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks: [labnet]
@@ -32,7 +35,7 @@ services:
       dockerfile: collaborator.Dockerfile
     container_name: awpl01-collaborator
     ports:
-      - "127.0.0.1:9001:9001"
+      - "127.0.0.1:${COLLAB_PORT:-9001}:9001"
     networks: [labnet]
     restart: unless-stopped
 
